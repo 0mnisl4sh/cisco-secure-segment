@@ -1,6 +1,7 @@
-# Временные файлы Word и Windows
+# Временные файлы Word и исходники .docx (в репозиторий публикуется PDF)
 ~$*
 *.tmp
+*.docx
 Thumbs.db
 desktop.ini
 .DS_Store

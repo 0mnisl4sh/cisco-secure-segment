@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860">
+<style>
+  text{font-family:"Liberation Sans",Arial,sans-serif;fill:#111}
+  .sec{font-size:18px;font-weight:700;fill:#222}
+  .t{font-size:15.5px;font-weight:700}
+  .d{font-size:14px;fill:#222}
+  .lbl{font-size:13.5px;font-weight:600;fill:#333}
+  .pill{fill:#fff;stroke:#222;stroke-width:2.2}
+  .box{fill:#fff;stroke:#333;stroke-width:1.8}
+  .hex{fill:#fff;stroke:#333;stroke-width:1.8}
+  .z-blue{fill:#cfe8ff;stroke:#6ba8dc;stroke-width:1.6}
+  .z-gray{fill:#e6e6e6;stroke:#a8a8a8;stroke-width:1.6}
+  .z-yel{fill:#ffefc2;stroke:#e0a43b;stroke-width:1.8}
+  .db-body{fill:#ffdfa8;stroke:#d97706;stroke-width:2}
+  .db-top{fill:#ffebc4;stroke:#d97706;stroke-width:2}
+  .ar-red{stroke:#e05a47;stroke-width:2.2;fill:none}
+  .ar-blue{stroke:#4b9ce2;stroke-width:1.9;fill:none}
+  .ar-blue-dash{stroke:#4b9ce2;stroke-width:1.8;stroke-dasharray:7 5;fill:none}
+  .ar-purp{stroke:#7c4dff;stroke-width:1.9;stroke-dasharray:7 5;fill:none}
+  .ar-grn{stroke:#43a047;stroke-width:1.8;stroke-dasharray:7 5;fill:none}
+  .ar-teal{stroke:#26a69a;stroke-width:1.8;stroke-dasharray:7 5;fill:none}
+  .ar-org{stroke:#e67e22;stroke-width:2.2;fill:none}
+  .ar-blk{stroke:#222;stroke-width:2.2;fill:none}
+</style>
+  <rect width="1440" height="860" fill="#fff"/>
+  <defs>
+    <marker id="m-red"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e05a47"/></marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4b9ce2"/></marker>
+    <marker id="m-purp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c4dff"/></marker>
+    <marker id="m-grn"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#43a047"/></marker>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#26a69a"/></marker>
+    <marker id="m-org"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e67e22"/></marker>
+    <marker id="m-blk"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#222"/></marker>
+    <marker id="m-blk-s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#222"/></marker>
+  </defs>
+
+  <!-- Верхний ряд: R1 -> Скрипт-парсер -->
+  <rect class="pill" x="30" y="64" width="190" height="72" rx="36"/>
+  <text x="125" y="106" text-anchor="middle" class="t">R1: журнал syslog</text>
+
+  <rect class="box" x="786" y="64" width="196" height="72" rx="6"/>
+  <text x="884" y="106" text-anchor="middle" class="t">Скрипт-парсер</text>
+
+  <line class="ar-red" x1="220" y1="100" x2="782" y2="100" marker-end="url(#m-red)"/>
+  <rect x="448" y="84" width="96" height="28" fill="#fff"/>
+  <text x="496" y="104" text-anchor="middle" class="lbl">UDP 5140</text>
+
+  <!-- ГРУППА 1 (синяя): Модель сети R1 -->
+  <rect class="z-blue" x="30" y="250" width="430" height="390" rx="10"/>
+  <text x="46" y="280" class="sec">Модель сети R1</text>
+
+  <rect class="box" x="48" y="302" width="168" height="84" rx="6"/>
+  <text x="132" y="338" text-anchor="middle" class="t">hosts</text>
+  <text x="132" y="360" text-anchor="middle" class="d">5 узлов стенда</text>
+
+  <rect class="box" x="248" y="302" width="194" height="84" rx="6"/>
+  <text x="345" y="338" text-anchor="middle" class="t">interfaces</text>
+  <text x="345" y="360" text-anchor="middle" class="d">IP-адреса, NAT, uRPF</text>
+
+  <rect class="box" x="48" y="424" width="168" height="84" rx="6"/>
+  <text x="132" y="460" text-anchor="middle" class="t">zones</text>
+  <text x="132" y="482" text-anchor="middle" class="d">5 зон безопасности</text>
+
+  <rect class="box" x="248" y="424" width="194" height="84" rx="6"/>
+  <text x="345" y="460" text-anchor="middle" class="t">zone_pairs</text>
+  <text x="345" y="482" text-anchor="middle" class="d">20 пар зон ZBFW</text>
+
+  <rect class="box" x="150" y="534" width="292" height="86" rx="6"/>
+  <text x="296" y="564" text-anchor="middle" class="t">firewall_rules</text>
+  <text x="296" y="586" text-anchor="middle" class="d">правила МЭ внутри 20 пар зон:</text>
+  <text x="296" y="606" text-anchor="middle" class="d">порты, inspect / drop</text>
+
+  <line class="ar-blue" x1="216" y1="344" x2="244" y2="344" marker-end="url(#m-blue)"/>
+  <path class="ar-blue" d="M216 446 L232 446 L232 360 L244 360" marker-end="url(#m-blue)"/>
+  <line class="ar-blue" x1="216" y1="472" x2="244" y2="472" marker-end="url(#m-blue)"/>
+  <line class="ar-blue" x1="345" y1="508" x2="345" y2="530" marker-end="url(#m-blue)"/>
+
+  <!-- ГРУППА 2 (серая): Справочники и правила -->
+  <rect class="z-gray" x="492" y="250" width="248" height="546" rx="10"/>
+  <text x="508" y="280" class="sec">Справочники и правила</text>
+
+  <rect class="box" x="512" y="302" width="208" height="96" rx="6"/>
+  <text x="616" y="330" text-anchor="middle" class="t">acl_rules</text>
+  <text x="616" y="351" text-anchor="middle" class="d">списки разрешённых и</text>
+  <text x="616" y="371" text-anchor="middle" class="d">запрещённых сетей R1</text>
+
+  <rect class="box" x="512" y="422" width="208" height="96" rx="6"/>
+  <text x="616" y="450" text-anchor="middle" class="t">accounts</text>
+  <text x="616" y="471" text-anchor="middle" class="d">учётки R1 и роли БД:</text>
+  <text x="616" y="491" text-anchor="middle" class="d">admin, auditor, ingestor</text>
+
+  <rect class="box" x="512" y="542" width="208" height="92" rx="6"/>
+  <text x="616" y="570" text-anchor="middle" class="t">event_types</text>
+  <text x="616" y="591" text-anchor="middle" class="d">коды логов Cisco и</text>
+  <text x="616" y="611" text-anchor="middle" class="d">базовый балл риска</text>
+
+  <!-- Шестиугольник detection_rules -->
+  <polygon class="hex" points="544,660 688,660 722,718 688,776 544,776 510,718"/>
+  <text x="616" y="694" text-anchor="middle" class="t">detection_rules</text>
+  <text x="616" y="715" text-anchor="middle" class="d">настройки Триггера 1:</text>
+  <text x="616" y="735" text-anchor="middle" class="d">пороги, окна и риск</text>
+
+  <line class="ar-teal" x1="616" y1="634" x2="616" y2="656" marker-end="url(#m-teal)"/>
+
+  <!-- ГРУППА 3 (жёлтая): Динамические таблицы -->
+  <rect class="z-yel" x="774" y="210" width="468" height="586" rx="10"/>
+  <text x="792" y="778" class="sec">Динамические таблицы</text>
+
+  <!-- Цилиндр events -->
+  <path class="db-body" d="M804 282 L804 396 A80 18 0 0 0 964 396 L964 282 Z"/>
+  <ellipse class="db-top" cx="884" cy="282" rx="80" ry="18"/>
+  <text x="884" y="328" text-anchor="middle" class="t">events</text>
+  <text x="884" y="349" text-anchor="middle" class="d">неизменяемый</text>
+  <text x="884" y="368" text-anchor="middle" class="d">журнал всех</text>
+  <text x="884" y="387" text-anchor="middle" class="d">событий R1</text>
+
+  <!-- Цилиндр evidence -->
+  <path class="db-body" d="M1044 282 L1044 406 A88 18 0 0 0 1220 406 L1220 282 Z"/>
+  <ellipse class="db-top" cx="1132" cy="282" rx="88" ry="18"/>
+  <text x="1132" y="324" text-anchor="middle" class="t">evidence</text>
+  <text x="1132" y="345" text-anchor="middle" class="d">какие события</text>
+  <text x="1132" y="364" text-anchor="middle" class="d">вошли в инцидент,</text>
+  <text x="1132" y="383" text-anchor="middle" class="d">риск и вердикт</text>
+
+  <!-- Цилиндр incidents -->
+  <path class="db-body" d="M884 484 L884 598 A86 18 0 0 0 1056 598 L1056 484 Z"/>
+  <ellipse class="db-top" cx="970" cy="484" rx="86" ry="18"/>
+  <text x="970" y="528" text-anchor="middle" class="t">incidents</text>
+  <text x="970" y="549" text-anchor="middle" class="d">карточки атак:</text>
+  <text x="970" y="568" text-anchor="middle" class="d">статус, IP,</text>
+  <text x="970" y="587" text-anchor="middle" class="d">ответственный</text>
+
+  <!-- Цилиндр changelog -->
+  <path class="db-body" d="M1044 654 L1044 762 A86 18 0 0 0 1216 762 L1216 654 Z"/>
+  <ellipse class="db-top" cx="1130" cy="654" rx="86" ry="18"/>
+  <text x="1130" y="694" text-anchor="middle" class="t">changelog</text>
+  <text x="1130" y="715" text-anchor="middle" class="d">история: кто и</text>
+  <text x="1130" y="734" text-anchor="middle" class="d">когда сменил</text>
+  <text x="1130" y="753" text-anchor="middle" class="d">статус кейса</text>
+
+  <!-- Правый блок: Веб-панель -->
+  <rect class="pill" x="1276" y="502" width="144" height="80" rx="40"/>
+  <text x="1348" y="538" text-anchor="middle" class="t">Веб-панель</text>
+  <text x="1348" y="560" text-anchor="middle" class="d">127.0.0.1:8000</text>
+
+  <!-- Связь Парсер -> events -->
+  <line class="ar-red" x1="884" y1="136" x2="884" y2="260" marker-end="url(#m-red)"/>
+  <rect x="850" y="156" width="68" height="24" fill="#fff"/>
+  <text x="884" y="173" text-anchor="middle" class="lbl">INSERT</text>
+
+  <!-- Внутренние связи в жёлтой зоне -->
+  <path class="ar-org" d="M884 414 L884 446 L948 446 L948 463" marker-end="url(#m-org)"/>
+  <rect x="786" y="434" width="150" height="22" fill="#ffefc2"/>
+  <text x="861" y="450" text-anchor="middle" class="lbl">Триггер 1 (порог)</text>
+
+  <line class="ar-org" x1="964" y1="340" x2="1040" y2="340" marker-end="url(#m-org)"/>
+  <text x="1002" y="330" text-anchor="middle" class="lbl" font-size="12">событие</text>
+
+  <path class="ar-org" d="M1018 470 L1018 442 L1132 442 L1132 428" marker-end="url(#m-org)"/>
+  <text x="1096" y="458" text-anchor="middle" class="lbl" font-size="12">инцидент</text>
+
+  <path class="ar-org" d="M970 616 L970 708 L1040 708" marker-end="url(#m-org)"/>
+  <rect x="868" y="676" width="166" height="24" fill="#ffefc2"/>
+  <text x="951" y="693" text-anchor="middle" class="lbl">Триггер 2 (статус)</text>
+
+  <!-- Связи между группами -->
+  <!-- zone_pairs -> events (пара ZBFW) -->
+  <path class="ar-blue-dash" d="M442 456 L474 456 L474 226 L836 226 L836 264" marker-end="url(#m-blue)"/>
+  <rect x="556" y="213" width="84" height="22" fill="#fff"/>
+  <text x="598" y="229" text-anchor="middle" class="lbl">пара ZBFW</text>
+
+  <!-- acl_rules -> events (правило ACL) -->
+  <path class="ar-purp" d="M720 340 L800 340" marker-end="url(#m-purp)"/>
+  <text x="756" y="330" text-anchor="middle" class="lbl" font-size="12">ACL</text>
+
+  <!-- event_types -> events (тип лога) -->
+  <path class="ar-teal" d="M720 572 L756 572 L756 376 L800 376" marker-end="url(#m-teal)"/>
+  <rect x="724" y="468" width="66" height="20" fill="#fff"/>
+  <text x="757" y="483" text-anchor="middle" class="lbl" font-size="12">тип лога</text>
+
+  <!-- detection_rules -> incidents (условия порога) -->
+  <path class="ar-purp" d="M722 718 L850 718 L850 562 L880 562" marker-end="url(#m-purp)"/>
+  <rect x="780" y="704" width="118" height="22" fill="#ffefc2"/>
+  <text x="839" y="720" text-anchor="middle" class="lbl" font-size="12">условия порога</text>
+
+  <!-- accounts -> evidence (добавил улику) — обходит acl_rules слева -->
+  <path class="ar-grn" d="M512 444 L484 444 L484 190 L1132 190 L1132 260" marker-end="url(#m-grn)"/>
+  <rect x="928" y="177" width="114" height="22" fill="#fff"/>
+  <text x="985" y="193" text-anchor="middle" class="lbl" font-size="12">добавил улику</text>
+
+  <!-- accounts -> incidents (ответственный) -->
+  <path class="ar-grn" d="M720 470 L792 470 L792 522 L880 522" marker-end="url(#m-grn)"/>
+  <rect x="780" y="509" width="96" height="20" fill="#ffefc2"/>
+  <text x="828" y="523" text-anchor="middle" class="lbl" font-size="11.5">ответственный</text>
+
+  <!-- accounts -> changelog (сменил статус) -->
+  <path class="ar-grn" d="M512 486 L478 486 L478 824 L1130 824 L1130 784" marker-end="url(#m-grn)"/>
+  <rect x="760" y="811" width="112" height="22" fill="#fff"/>
+  <text x="816" y="827" text-anchor="middle" class="lbl" font-size="12">сменил статус</text>
+
+  <!-- incidents <-> Веб-панель -->
+  <line class="ar-blk" x1="1060" y1="542" x2="1272" y2="542" marker-start="url(#m-blk-s)" marker-end="url(#m-blk)"/>
+  <rect x="1116" y="528" width="106" height="24" fill="#ffefc2"/>
+  <text x="1169" y="545" text-anchor="middle" class="lbl">разбор кейсов</text>
+</svg>

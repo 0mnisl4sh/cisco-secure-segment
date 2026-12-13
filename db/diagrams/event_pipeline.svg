@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="720" viewBox="0 0 900 720">
+<style>
+  text{font-family:"Liberation Sans",Arial,sans-serif;fill:#000}
+  .t{font-size:22px;font-weight:700}
+  .d{font-size:19px}
+  .b{fill:#fff;stroke:#000;stroke-width:2.2}
+  .ar{stroke:#000;stroke-width:2.2}
+</style>
+  <rect width="900" height="720" fill="#fff"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+
+  <rect class="b" x="180" y="16" width="540" height="54" rx="27"/>
+  <text x="450" y="50" text-anchor="middle" class="d">Событие на маршрутизаторе R1</text>
+  <line class="ar" x1="450" y1="70" x2="450" y2="100" marker-end="url(#a)"/>
+
+  <rect class="b" x="110" y="102" width="680" height="76"/>
+  <text x="450" y="133" text-anchor="middle" class="t">1. Отправка сообщения по сети</text>
+  <text x="450" y="161" text-anchor="middle" class="d">маршрутизатор передаёт строку журнала по UDP 5140</text>
+  <line class="ar" x1="450" y1="178" x2="450" y2="208" marker-end="url(#a)"/>
+
+  <rect class="b" x="110" y="210" width="680" height="76"/>
+  <text x="450" y="241" text-anchor="middle" class="t">2. Разбор строки и запись в журнал</text>
+  <text x="450" y="269" text-anchor="middle" class="d">скрипт выделяет время, адреса, тип события и пишет строку в БД</text>
+  <line class="ar" x1="450" y1="286" x2="450" y2="316" marker-end="url(#a)"/>
+
+  <rect class="b" x="110" y="318" width="680" height="76"/>
+  <text x="450" y="349" text-anchor="middle" class="t">3. Автоматическая проверка правил (Триггер 1)</text>
+  <text x="450" y="377" text-anchor="middle" class="d">СУБД проверяет число повторений с одного адреса за окно времени</text>
+  <line class="ar" x1="450" y1="394" x2="450" y2="424" marker-end="url(#a)"/>
+
+  <rect class="b" x="110" y="426" width="680" height="76"/>
+  <text x="450" y="457" text-anchor="middle" class="t">4. Карточка инцидента, улики и аудит</text>
+  <text x="450" y="485" text-anchor="middle" class="d">создаётся карточка без дублей, прикрепляются улики, пишется история</text>
+  <line class="ar" x1="450" y1="502" x2="450" y2="532" marker-end="url(#a)"/>
+
+  <rect class="b" x="110" y="534" width="680" height="76"/>
+  <text x="450" y="565" text-anchor="middle" class="t">5. Подготовка данных для интерфейса</text>
+  <text x="450" y="593" text-anchor="middle" class="d">представления считают риск, зоны по IP и отдают данные по правам роли</text>
+  <line class="ar" x1="450" y1="610" x2="450" y2="640" marker-end="url(#a)"/>
+
+  <rect class="b" x="180" y="642" width="540" height="54" rx="27"/>
+  <text x="450" y="676" text-anchor="middle" class="d">Веб-панель аналитика и разбор кейсов</text>
+</svg>
