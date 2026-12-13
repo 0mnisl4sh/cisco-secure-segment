@@ -1,0 +1,45 @@
+! ==================================================================
+! Шаг 7: перенос syslog в коллектор БД и аудит внутренних сессий ZBFW
+! Команды вводятся в режиме глобальной конфигурации (configure terminal).
+! Политика запретов (DMZ <-> SERVERS, SERVERS -> USERS и др.) не меняется.
+! ==================================================================
+
+! --- Перенаправление syslog на коллектор Windows-хоста (UDP 5140) ---
+! Убираем прежний сервер журналов в DMZ (DMZ-WEB)
+no logging host 192.168.20.10
+!
+! Основной вариант (Вариант A): Windows-ПК на VMnet8 (192.168.244.1:5140)
+! Трафик идёт через Gi0/3 (OUTSIDE) -> ISP -> External Connector (NAT).
+! Пара зон ZP-SELF-OUTSIDE (PM-SELF-OUT) разрешает исходящий UDP 5140.
+! (Для Варианта B с PC-SRV заменить на:
+!   logging source-interface GigabitEthernet0/0
+!   logging host 192.168.11.10)
+logging source-interface GigabitEthernet0/3
+logging host 192.168.244.1 transport udp port 5140
+logging trap informational
+!
+! Подтверждаем лимиты из шага 06: не режут рабочий и тестовый поток,
+! но защищают IOSv от перегрузки журнала при флуде
+logging rate-limit 100 except warnings
+ip access-list logging interval 10
+
+! --- Аудит разрешённых внутренних сессий (SESS_AUDIT_TRAIL_START/STOP) ---
+! USERS -> SERVERS: включаем PAR-AUDIT в существующей политике PM-USERS-SRV
+policy-map type inspect PM-USERS-SRV
+ class type inspect CM-USERS-SRV
+  inspect PAR-AUDIT
+!
+! USERS -> DMZ: выделяем отдельную политику PM-USERS-DMZ с PAR-AUDIT,
+! чтобы не включать аудит на PM-INSPECT-ALL для трёх пар *-OUTSIDE
+policy-map type inspect PM-USERS-DMZ
+ class type inspect CM-ALL
+  inspect PAR-AUDIT
+ class class-default
+  drop log
+!
+zone-pair security ZP-USERS-DMZ source USERS destination DMZ
+ no service-policy type inspect PM-INSPECT-ALL
+ service-policy type inspect PM-USERS-DMZ
+
+! Сохранить конфигурацию после проверки (в привилегированном режиме):
+! write memory

@@ -20,3 +20,8 @@ private/
 *.iso
 *.ova
 *.vmdk
+
+# Секреты и окружение Python (модуль БД)
+.env
+__pycache__/
+*.pyc
