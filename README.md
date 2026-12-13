@@ -84,13 +84,28 @@ HTML-страница - интерактивная версия работы п�
 
 </details>
 
+## Модуль базы данных SIEM (PostgreSQL 18)
+
+На базе стенда реализована подсистема хранения, корреляции и анализа журналов `R1` (подробности и запуск – в [db/README.md](db/README.md)):
+
+- **Сбор реального потока:** перевод syslog на UDP 5140 ([07_logging_to_db.txt](config/steps/07_logging_to_db.txt)) и генераторы сетевой активности ([db/activity](db/activity/)) для накопления 1 183+ реальных событий без ослабления политики ZBFW.
+- **База данных PostgreSQL 18 (`siem`, 13 таблиц в 3НФ):** 9 статических справочников по конфигурации R1 + 4 динамические таблицы (`events` append-only, `incidents` с частичным `UNIQUE`, M:N `evidence`, аудит `changelog`), 2 триггера, 9 представлений, RBAC (`syslog_ingestor`, `sec_analyst`, `sec_admin`), 10 аналитических запросов и тест `EXPLAIN (ANALYZE, BUFFERS)` на 150 тыс. строк ([db/sql](db/sql/)).
+- **Парсер и веб-панель:** потоковый парсер [syslog_to_pg.py](db/ingestor/syslog_to_pg.py) (0% нераспознанных строк на `r1_real.log`) и веб-интерфейс в стиле MaxPatrol SIEM ([db/webapp](db/webapp/)) с реальной авторизацией под ролями `auditor` (`sec_analyst`) и `admin` (`sec_admin`).
+
 ## Структура репозитория
 
 ```
 ├── config/
 │   ├── R1_running-config.txt   итоговая конфигурация R1, хеши паролей скрыты
-│   ├── steps/                  команды по шести шагам настройки, с комментариями
+│   ├── steps/                  команды настройки (01–06 базовые, 07 – syslog в SIEM)
 │   └── hosts/                  настройка узлов Linux: провайдер, клиенты, веб-сервер
+├── db/
+│   ├── activity/               приёмник syslog и POSIX-скрипты генерации активности
+│   ├── sql/                    схема 13 таблиц, сиды, триггеры, RBAC, 10 запросов, EXPLAIN
+│   ├── tests/                  автотесты триггеров и ролевой модели (ROLLBACK)
+│   ├── ingestor/               парсер syslog_to_pg.py, юнит-тесты и фикстура r1_real.log
+│   ├── webapp/                 веб-панель SIEM (Flask + PostgreSQL 18 RBAC)
+│   └── docs/                   сценарий защиты курсовой работы по БД
 ├── diagrams/                   схема сети и порядок обработки пакета (PNG, SVG)
 ├── screenshots/                90 снимков экрана: состояние до и после, проверки, атаки
 └── report/
